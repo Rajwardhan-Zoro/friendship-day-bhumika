@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+    <title>Friendship Day - Bhumika</title><style>
+    body{margin:0;font-family:Segoe UI;background:linear-gradient(135deg,#4b0082,#7b2cbf,#ffd54f);color:#fff;overflow-x:hidden}
+    section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.card{max-width:900px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);padding:28px;border-radius:24px;text-align:center}
+    .hidden{display:none}button{background:#ffd54f;color:#4b0082;border:none;padding:12px 22px;border-radius:30px;cursor:pointer;font-weight:bold;margin:8px}
+    #type{white-space:pre-line}#messageBox{min-height:50px;transition:.3s;color:#ffd54f;font-weight:bold}
+    .float{position:fixed;bottom:-20px;animation:up 7s linear forwards}@keyframes up{to{transform:translateY(-120vh);opacity:0}}
+    #gift{margin-top:15px;padding:15px;background:#ffffff22;border-radius:16px}
+    </style></head><body>
+    <section id='cover'><div class='card'><h1>💜 Happy Friendship Day, Bhumika! 👑</h1><button onclick='start()'>💌 Open My Letter</button></div></section>
+    <section id='main' class='hidden'><div class='card'>
+    <h2>Dear Bhumika,</h2><div id='type'></div>
+    <audio id='bgMusic' controls><source src='gone-gone-gone.mp3'></audio>
+    <h3>💌 Appreciation</h3><div id='messageBox'>Click below ❤️</div><button onclick='showMessage()'>Show Message</button>
+    <h3>🫙 Memory Jar</h3><button onclick='unlockMemory()'>Unlock Memory</button><div id='memoryBox'></div>
+    <h3>🎁 Surprise</h3><button onclick='openSurprise()'>Open Surprise</button><div id='gift'></div>
+    </div></section>
+    <script>
+    const txt=`Some people become memories.
+    You became family.
+    
+    Bhumika,
+    Thank you for every laugh, every roast, every conversation and every memory.
+    
+    Happy Friendship Day.
+    
+    To the world you're Bhumika.
+    To me you'll always be Your Grace. 👑`;
+    let i=0;function start(){cover.classList.add('hidden');main.classList.remove('hidden');bgMusic.play().catch(()=>{});(function w(){if(i<txt.length){type.textContent+=txt[i++];setTimeout(w,28)}})();}
+    const messages=["You're my backbone","You're my cornerstone","You're my crutch when my legs stop moving","You're my headstart","You're my rugged heart","You're the pulse that I've always needed"];
+    function showMessage(){let b=document.getElementById('messageBox');b.style.opacity=0;setTimeout(()=>{b.textContent=messages[Math.floor(Math.random()*messages.length)];b.style.opacity=1;},250);}
+    const mem=["🌸 Remember our first long conversation?","😂 Every random chat became a core memory.","💜 Thank you for always being there.","✨ We still have countless memories left to create.","👑 No more memories to unlock... because we're still creating them together."];
+    let m=0;function unlockMemory(){memoryBox.innerHTML=m<mem.length?mem[m++]:"❤️ Infinite memories await.";burst();}
+    function openSurprise(){document.getElementById('gift').innerHTML="<h2>🎉 Surprise! 🎉</h2><p>💜 Happy Friendship Day, <b>Bhumika</b>.</p><p>Thank you for every laugh, every roast, every conversation and every memory.</p><p>You'll always be my Homegirl.</p><h3>👑 To the world you're Bhumika...</h3><h2>❤️ To me, you'll always be <span style='color:#FFD54F'>Your Grace</span>.</h2>";burst();document.getElementById('gift').scrollIntoView({behavior:'smooth'});}
+    function burst(){for(let i=0;i<80;i++){let e=document.createElement('div');e.className='float';e.textContent=['💜','💛','✨','🌸','👑'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*20)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),7000);}}
+    </script></body></html>
